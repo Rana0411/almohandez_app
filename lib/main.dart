@@ -1,8 +1,11 @@
+import 'package:almohandez_app/config/di/di.dart';
+import 'package:almohandez_app/core/theme/app_theme.dart';
 import 'package:almohandez_app/generated/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 void main() {
+  configureDependencies();
   runApp(const MyApp());
 }
 
@@ -12,7 +15,7 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       title: 'Flutter Demo',
       localizationsDelegates: [
         S.delegate,
@@ -21,7 +24,8 @@ class MyApp extends StatelessWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       supportedLocales: S.delegate.supportedLocales,
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      theme: AppTheme.light,
+      locale: const Locale('ar'),
     );
   }
 }
